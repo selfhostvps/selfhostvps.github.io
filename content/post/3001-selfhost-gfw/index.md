@@ -280,7 +280,7 @@ docker rm xray_reality
 
 有一些工具，可以自动检测自己 vps ip 附近的，满足这些要求，可以用来伪装的网站。如 [RealiTLScanner](https://github.com/XTLS/RealiTLScanner/releases/tag/v0.2.1)（这里有 Windows 版的[图形界面](https://github.com/EikeiDev/RealiTLScanner-GUI)）、[RealityChecker](https://github.com/V2RaySSR/RealityChecker)（进一步检测，在 Linux / Mac 命令行使用），都需要一些命令行的操作。
 
-有能力的话，在服务器上，逐条执行下方的命令（ # 开头的是说明，可以忽略）其中 RealiTLScanner 的部分，最好能在墙内环境运行，不过也无所谓：
+有能力的话，在服务器上，逐条执行下方的命令（ # 开头的是说明，可以忽略）。其中 RealiTLScanner 的部分，最好能在墙内环境运行，不过也可以直接在 vps 上运行，然后按下文所示，最后手动检查选出来的网站能否在墙内直连：
 
 ```
 # 创建临时项目文件夹

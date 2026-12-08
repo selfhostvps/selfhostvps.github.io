@@ -9,9 +9,9 @@ tags = [
   no_date = false
 +++
 
-> 2026-11-17 的更新说明：这个月出了很多状况。本文介绍的搬瓦工全面涨价，最便宜的每年 $49 的服务器变成了 $99，如果本月黑五之后情况没有好转，本文会更新其它 vps 供应商的自建翻墙攻略。
-> 
-> 最近 APEC 开会，又封禁了一大批翻墙设施。本文介绍的 reality 翻墙技术，一些默认的设置已经有很大风险被防火墙封禁，需要进行更详细的设置。本文已经对相关命令进行更改，更详细的说明，后面几天会完善。
+> 截止到 2026.12.08，本文的翻墙攻略仍然可以使用。
+>
+> 但是：本文介绍的搬瓦工 2026.10 全面涨价，最便宜的每年 $49 的服务器变成了 $99，本文以后会更新其它 vps 供应商的自建翻墙攻略。
 
 ## 0.介绍：如何简单地自建梯子翻墙的教程
 
@@ -59,21 +59,19 @@ tags = [
 
 搬瓦工最基本的[服务器产品](https://bandwagonhost.com/order/basic/Los%20Angeles/USCA_2)，个人用足够了：
 
-- 年费 $49.99
-- 每月 1TB 流量
+- 年费 $99.99
+- 每月 2TB 流量
 - 1G 网速，国内实测下载 18MB/秒、上传 6MB/秒，当然，多人同时使用会变慢
-- 内存 1GB，磁盘 20GB。运行系统和安装梯子，会占用不到 300MB 内存，8GB 磁盘。如果你会玩，还有足够的空间跑个 blog ^^
+- 内存 2GB，磁盘 40GB。运行系统和安装梯子，会占用不到 300MB 内存，8GB 磁盘。如果你会玩，还有足够的空间跑个 blog ^^
 
-> 2026.10 更新：10 月底，搬瓦工突然全面涨价，（每年 $49.99，1TB 流量）的型号突然没有了，现在最便宜的只有（每年 $99.99，2TB 流量）。虽然单价没变，但对于用不了这么多的用户，等于变相涨价很多…… $49.99 未来还有没有，大家还不确定，等过了 11 月的双十一和黑五再观望。
-
-更高一档的[服务器，年费 $169.99 或季付 $49.99](https://bandwagonhost.com/order/ecommerce/Los%20Angeles/USCA_9)，同样每月 1TB 流量，机器性能也不变；但速度更快，可以在全球 12 个机房切换，尤其是一些具备 [CN2 GIA 线路](https://bandwagonhost.com/cn2gia-vps.php)的机房，连通中国大陆的网速更快。不差钱的用户可以考虑。但是
+更高一档的[服务器，年费 $299.99 或季付 $89.99](https://bandwagonhost.com/order/ecommerce/Los%20Angeles/USCA_9)，同样每月 2TB 流量，机器性能也不变；但速度更快，可以在全球 12 个机房切换，尤其是一些具备 [CN2 GIA 线路](https://bandwagonhost.com/cn2gia-vps.php)的机房，连通中国大陆的网速更快。不差钱的用户可以考虑。但是
 
 1. 首先，**不建议买机房在香港的服务器**，虽然香港的网速可能更快一点，但是，香港仍然存在着相当程度的网络封禁。很多和[香港时代革命](https://zh.wikipedia.org/zh-hk/%E5%8F%8D%E5%B0%8D%E9%80%83%E7%8A%AF%E6%A2%9D%E4%BE%8B%E4%BF%AE%E8%A8%82%E8%8D%89%E6%A1%88%E9%81%8B%E5%8B%95)相关的网站，[被香港封禁](https://www.bbc.com/zhongwen/trad/chinese-news-55729016)。以及，很多 AI 厂商（譬如 OpenAI）并不对香港提供服务，翻墙到香港仍然不能使用 ChatGPT ……
 2. 那些连中国网速更快的 [CN2 GIA 机房](https://bandwagonhost.com/cn2gia-vps.php)，也是很多商用机场的优选机房。在中国大陆严打翻墙的时期，可能因为商用机场的 ip 被查封，而导致附近的你的 ip 也被查封，所以还不如躲远一些……其实，最便宜的年费 $49.99 的 VPS，个人上网确实足够用了。
 
 另外，**关于搬瓦工的优惠码和邀请码**：
 
->上网搜 搬瓦工优惠码，在付款时输入，有大概 6% 的优惠；
+>上网搜 搬瓦工优惠码，有时会有。在付款时输入，有大概 6% 的优惠（最近没有了）；
 >
 >邀请其它人注册购买搬瓦工，可以获得你的下线付款的 22% 的提成，还是很多的！**本站的邀请码**链接为：[https://bandwagonhost.com/aff.php?aff=80635](https://bandwagonhost.com/aff.php?aff=80635)  欢迎大家通过我们的链接注册搬瓦工。本站获得的提成收入，将**全部用于为国内需要翻墙的社群提供援助**。读者注册后，也可以在 [Affiliate 页面](https://bandwagonhost.com/affiliates.php)开通提成功能，再去邀请其他人，但要注意身份保密。
 
@@ -81,7 +79,7 @@ tags = [
 
 1. 进入网站 https://bandwagonhost.com/ （需要翻墙）；
 2. 选择[最初级的产品（Basic VPS）](https://bandwagonhost.com/order/basic)，然后选择机房和数据中心（建议不要选香港），[洛杉矶这个](https://bandwagonhost.com/order/basic/Los%20Angeles/USCA_2)用的大公司多，口碑好一点。但是不同的海外机房，在中国大陆的不同地区，访问速度并不一致。[这个网站](https://www.bandwagonhost.net/test-ip)提供了搬瓦工不同的机房的速度测试，可以先测一下，选个网速快的；
-3. 选第一行年费 $49.99 的方案，加入购物车；
+3. 选第一行年费 $99.99 的方案，加入购物车；
 4. 在购物车里可以输入优惠码 Promotional Code，验证优惠码后，进入 Checkout；
 5. 填写注册信息，需要一个有效的电子邮件地址，其它姓名住址，乱填也可以；
 6. 选择付款方案，付费。
@@ -187,10 +185,10 @@ ufw enable && ufw allow 443
 curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
 ```
 
-5. 安装梯子程序，命令里的两处 goodtimer.net，建议改成其它和服务器 ip 地址临近的非热门的网站。如何找到这样的网站，请看这篇帖子（还没写好，很快就写出来！）
+5. 安装梯子程序，命令里的 `VPN_SITE=goodtimer.net`，建议改成其它和服务器 ip 地址临近的非热门的网站。如何找到这样的网站，请看这篇帖子（还没写好，很快就写出来！）
 
 ```
-EXTERNAL_PORT=443 && docker run -d --name xray_reality --restart=always --log-opt max-size=100m --log-opt max-file=3 -p $EXTERNAL_PORT:443 -e EXTERNAL_PORT=$EXTERNAL_PORT -e DEST=goodtimer.net:443 -e SERVERNAMES=goodtimer.net wulabing/xray_docker_reality:latest
+VPN_PORT=443 && VPN_SITE=goodtimer.net && docker run -d --name xray_reality --restart=always --log-opt max-size=10m --log-opt max-file=3 -p $VPN_PORT:443 -e EXTERNAL_PORT=$VPN_PORT -e DEST=$VPN_SITE:443 -e SERVERNAMES=$VPN_SITE wulabing/xray_docker_reality:latest
 ```
 
 6. 获得翻墙账号
@@ -246,10 +244,43 @@ vless://07e947d3-0028-47e5-a761-c706203a9781@123.123.123.123:443?encryption=none
 2. 如果需要停止翻墙程序，只需要根据相应的容器名称，运行：
 
 ```
+# 停止翻墙程序
 docker stop xray_reality
+# 重新启动翻墙容器
+docker start xray_reality
 ```
 
+使用上面的命令，重新启动翻墙程序后，原有的翻墙账号不会改变。如果想要作废原有的账号，重新生成翻墙账号，需要运行：
+
+```
+# 停止翻墙程序
+docker stop xray_reality
+# 删除当前翻墙配置
+docker rm xray_reality
+```
+
+然后重新运行正文 [6 条翻墙命令中的 5 6 两条](/post/3001-selfhost-gfw/#3%E5%AE%89%E8%A3%85%E5%A4%8D%E5%88%B6-6-%E8%A1%8C%E5%91%BD%E4%BB%A4%E5%9C%A8-vps-%E5%AE%89%E8%A3%85%E7%BF%BB%E5%A2%99%E6%9C%8D%E5%8A%A1)，就可以生成新的翻墙账号。
+
+
 ## 6.其它
+
+### 选择合适的伪装网站
+
+本文使用的 Reality 翻墙技术，是目前比较隐蔽的，而且和其它翻墙技术相比，它不需要专门购买域名，比较方便。这项技术把翻墙的流量，伪装成访问其它网站的流量。早年，很多人随便选个网站，伪装成微软、苹果之类的大站就可以了，但最近随着 gfw 的发展，选这种大站很容易被识别。所以要精心选择伪装的网站，也就更加重要。
+
+选择的需要伪装的网站，需要满足：
+
+- 网站本身没有被封，可以从国内访问；
+- 技术上：支持 TLS 1.3，密钥交换支持 X25519，支持 HTTP/2；
+- 尽量避开使用 cloudflare 之类 CDN 的网站； 
+- 尽量避开热门网站如微软、苹果；
+- 尽量选择和自己服务器 ip 地址临近的网站（有条件的话，使用自己的域名建伪装站更好）。
+
+有一些工具，可以自动检测自己 vps ip 附近的，满足这些要求，可以用来伪装的网站。如 [RealiTLScanner](https://github.com/XTLS/RealiTLScanner/releases/tag/v0.2.1)（这里有 Windows 版的[图形界面](https://github.com/EikeiDev/RealiTLScanner-GUI)）、[RealityChecker](https://github.com/V2RaySSR/RealityChecker)，都需要一些命令行的操作，对非技术人士来说，确实还没有一键显示伪装网站的简便方案，增加了使用难度。
+
+实在不行的话，建议找懂技术的人士帮忙：
+
+> 我的 ip 地址是 123.123.123.125，可以帮我找个合适的 reality 的伪装网站吗？（不需要给出真实 ip，最后一个数字改一下也可以）
 
 ### 检查 VPS 的 ip 是否被封
 

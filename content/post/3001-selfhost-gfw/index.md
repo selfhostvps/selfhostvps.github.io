@@ -9,9 +9,11 @@ tags = [
   no_date = false
 +++
 
-> 截止到 2026.12.08，本文的翻墙攻略仍然可以使用。
+> 截止到 2026.12.08，本文的翻墙攻略仍然可以使用。但是：
 >
-> 但是：本文介绍的搬瓦工 2026.10 全面涨价，最便宜的每年 $49 的服务器变成了 $99，本文以后会更新其它 vps 供应商的自建翻墙攻略。
+> 1. 本文介绍的搬瓦工 2026.10 全面涨价，最便宜的每年 $49 的服务器变成了 $99，本文以后会更新其它 vps 供应商的自建翻墙攻略。
+>
+> 2. 最近 GFW 技术进步，技术比以前复杂了一些。在运行攻略 6 条命令的 第 5 条之前，建议尽量按照提示，寻找适合自己的伪装网站。
 
 ## 0.介绍：如何简单地自建梯子翻墙的教程
 
@@ -185,7 +187,7 @@ ufw enable && ufw allow 443
 curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
 ```
 
-5. 安装梯子程序，命令里的 `VPN_SITE=goodtimer.net`，建议改成其它和服务器 ip 地址临近的非热门的网站。如何找到这样的网站，请看这篇帖子（还没写好，很快就写出来！）
+5. 安装梯子程序，命令里的 `VPN_SITE=goodtimer.net`，如果**有技术能力的话，强烈建议改成其它的适合自己服务器 ip 地址的伪装网站**。可以参考本文末尾【[选择合适的伪装网站](/post/3001-selfhost-gfw/#%E9%80%89%E6%8B%A9%E5%90%88%E9%80%82%E7%9A%84%E4%BC%AA%E8%A3%85%E7%BD%91%E7%AB%99)]】的部分。
 
 ```
 VPN_PORT=443 && VPN_SITE=goodtimer.net && docker run -d --name xray_reality --restart=always --log-opt max-size=10m --log-opt max-file=3 -p $VPN_PORT:443 -e EXTERNAL_PORT=$VPN_PORT -e DEST=$VPN_SITE:443 -e SERVERNAMES=$VPN_SITE wulabing/xray_docker_reality:latest
@@ -276,9 +278,42 @@ docker rm xray_reality
 - 尽量避开热门网站如微软、苹果；
 - 尽量选择和自己服务器 ip 地址临近的网站（有条件的话，使用自己的域名建伪装站更好）。
 
-有一些工具，可以自动检测自己 vps ip 附近的，满足这些要求，可以用来伪装的网站。如 [RealiTLScanner](https://github.com/XTLS/RealiTLScanner/releases/tag/v0.2.1)（这里有 Windows 版的[图形界面](https://github.com/EikeiDev/RealiTLScanner-GUI)）、[RealityChecker](https://github.com/V2RaySSR/RealityChecker)，都需要一些命令行的操作，对非技术人士来说，确实还没有一键显示伪装网站的简便方案，增加了使用难度。
+有一些工具，可以自动检测自己 vps ip 附近的，满足这些要求，可以用来伪装的网站。如 [RealiTLScanner](https://github.com/XTLS/RealiTLScanner/releases/tag/v0.2.1)（这里有 Windows 版的[图形界面](https://github.com/EikeiDev/RealiTLScanner-GUI)）、[RealityChecker](https://github.com/V2RaySSR/RealityChecker)（进一步检测，在 Linux / Mac 命令行使用），都需要一些命令行的操作。
 
-实在不行的话，建议找懂技术的人士帮忙：
+有能力的话，在服务器上，逐条执行下方的命令（ # 开头的是说明，可以忽略）其中 RealiTLScanner 的部分，最好能在墙内环境运行，不过也无所谓：
+
+```
+# 创建临时项目文件夹
+mkdir /tmp/reality-test && cd /tmp/reality-test
+
+# 下载 RealiTLScanner 程序，建议使用 v0.2.1 版本，和 RealityChecker 匹配
+wget https://github.com/XTLS/RealiTLScanner/releases/download/v0.2.1/RealiTLScanner-linux-64
+# 赋予程序可执行权限
+chmod u+x RealiTLScanner-linux-64
+# 运行 RealiTLScanner，寻找临近 ip 的网站
+./RealiTLScanner-linux-64 -addr 123.123.123.123/24 -port 443 -thread 100 -timeout 5 -out file.csv
+
+# 下载 unzip 解压软件（如果不是 root 账号，请添加 sudo）
+apt install -y unzip
+
+# 下载 RealityChecker 并解压
+wget https://github.com/V2RaySSR/RealityChecker/releases/download/v2.2.3/reality-checker-linux-amd64.zip && unzip reality-checker-linux-amd64.zip
+# 运行 RealityChecker，查看哪些网站合适伪装
+./reality-checker csv file.csv
+```
+
+可以看到如下图的运行结果。
+
+![](01017-reality-checker.jpg)
+
+选出满足下列要求的网站，然后在自己没有翻墙的浏览器上，逐个测试一下，能够不翻墙直接连上，就可以拿来做 reality 的伪装网站了。
+
+- CDN：无
+- 热门：-
+- 页面状态：200
+- 握手时间：尽量低一些，无所谓。
+
+对非技术人士来说，确实还没有更加一键显示伪装网站的简便方案。建议找懂技术的人士帮忙……
 
 > 我的 ip 地址是 123.123.123.125，可以帮我找个合适的 reality 的伪装网站吗？（不需要给出真实 ip，最后一个数字改一下也可以）
 

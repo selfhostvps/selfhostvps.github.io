@@ -284,7 +284,7 @@ docker rm xray_reality
 
 ```
 # 创建临时项目文件夹
-mkdir /tmp/reality-test && cd /tmp/reality-test
+mkdir ~/reality-checker && cd ~/reality-checker
 
 # 下载 RealiTLScanner 程序，建议使用 v0.2.1 版本，和 RealityChecker 匹配
 wget https://github.com/XTLS/RealiTLScanner/releases/download/v0.2.1/RealiTLScanner-linux-64

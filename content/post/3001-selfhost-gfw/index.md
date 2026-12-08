@@ -190,7 +190,7 @@ curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
 5. 安装梯子程序，命令里的 `VPN_SITE=goodtimer.net`，如果**有技术能力的话，强烈建议改成其它的适合自己服务器 ip 地址的伪装网站**。可以参考本文末尾【[选择合适的伪装网站](/post/3001-selfhost-gfw/#%E9%80%89%E6%8B%A9%E5%90%88%E9%80%82%E7%9A%84%E4%BC%AA%E8%A3%85%E7%BD%91%E7%AB%99)]】的部分。
 
 ```
-VPN_PORT=443 && VPN_SITE=goodtimer.net && docker run -d --name xray_reality --restart=always --log-opt max-size=10m --log-opt max-file=3 -p $VPN_PORT:443 -e EXTERNAL_PORT=$VPN_PORT -e DEST=$VPN_SITE:443 -e SERVERNAMES=$VPN_SITE wulabing/xray_docker_reality:latest
+VPN_SITE=goodtimer.net && VPN_PORT=443 && docker run -d --name xray_reality --restart=always --log-opt max-size=10m --log-opt max-file=3 -p $VPN_PORT:443 -e EXTERNAL_PORT=$VPN_PORT -e DEST=$VPN_SITE:443 -e SERVERNAMES=$VPN_SITE wulabing/xray_docker_reality:latest
 ```
 
 6. 获得翻墙账号
@@ -306,12 +306,14 @@ wget https://github.com/V2RaySSR/RealityChecker/releases/download/v2.2.3/reality
 
 ![](01017-reality-checker.jpg)
 
-选出满足下列要求的网站，然后在自己没有翻墙的浏览器上，逐个测试一下，能够不翻墙直接连上，就可以拿来做 reality 的伪装网站了。
+选出满足下列要求的网站，
 
 - CDN：无
 - 热门：-
 - 页面状态：200
 - 握手时间：尽量低一些，无所谓。
+
+然后在自己没有翻墙的浏览器上，逐个测试一下，能够不翻墙直接连上，就可以用来替换正文第 5 条翻墙命令中的 `VPN_SITE=newsite.com`，用做自己的 reality 的伪装网站了。
 
 对非技术人士来说，确实还没有更加一键显示伪装网站的简便方案。建议找懂技术的人士帮忙……
 
